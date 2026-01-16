@@ -1,0 +1,123 @@
+{
+    "info": {
+        "_postman_id": "bignode-backend-intern",
+        "name": "Backend Intern Assignment",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Ingest Batch",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "[\n    { \"eventId\":\"E-1\", \"eventTime\":\"{{iso_now}}\", \"machineId\":\"M-001\", \"durationMs\":1000, \"defectCount\":0 },\n    { \"eventId\":\"E-2\", \"eventTime\":\"{{iso_now}}\", \"machineId\":\"M-001\", \"durationMs\":1500, \"defectCount\":-1 }\n]"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/events/batch",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "events",
+                        "batch"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Get Stats",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/stats?machineId=M-001&start={{start_time}}&end={{end_time}}",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "stats"
+                    ],
+                    "query": [
+                        {
+                            "key": "machineId",
+                            "value": "M-001"
+                        },
+                        {
+                            "key": "start",
+                            "value": "{{start_time}}"
+                        },
+                        {
+                            "key": "end",
+                            "value": "{{end_time}}"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Get Top Defects",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/stats/top-defect-lines?factoryId=F01&from={{start_time}}&to={{end_time}}&limit=10",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "stats",
+                        "top-defect-lines"
+                    ],
+                    "query": [
+                        {
+                            "key": "factoryId",
+                            "value": "F01"
+                        },
+                        {
+                            "key": "from",
+                            "value": "{{start_time}}"
+                        },
+                        {
+                            "key": "to",
+                            "value": "{{end_time}}"
+                        },
+                        {
+                            "key": "limit",
+                            "value": "10"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "iso_now",
+            "value": "2026-01-16T12:00:00Z"
+        },
+        {
+            "key": "start_time",
+            "value": "2026-01-16T00:00:00Z"
+        },
+        {
+            "key": "end_time",
+            "value": "2026-01-16T23:59:59Z"
+        }
+    ]
+}
